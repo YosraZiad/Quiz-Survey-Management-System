@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\QuizSurvey;
 
 class QuizSurveyController extends Controller
 {
@@ -11,7 +12,8 @@ class QuizSurveyController extends Controller
      */
     public function index()
     {
-        //
+           $items = QuizSurvey::all();
+           return view('quizzes_surveys.index', compact('items'));
     }
 
     /**
@@ -19,7 +21,7 @@ class QuizSurveyController extends Controller
      */
     public function create()
     {
-        //
+           return view('quizzes_surveys.create');
     }
 
     /**
@@ -27,7 +29,15 @@ class QuizSurveyController extends Controller
      */
     public function store(Request $request)
     {
-        //
+           $data = $request->validate([
+              'title' => 'required|string|max:255',
+              'type' => 'required|in:quiz,survey',
+              'description' => 'nullable|string',
+              'publish_at' => 'nullable|date',
+              'created_by' => 'nullable|integer',
+           ]);
+           QuizSurvey::create($data);
+           return redirect()->route('quizzes-surveys.index')->with('success', 'Created successfully');
     }
 
     /**
@@ -35,7 +45,8 @@ class QuizSurveyController extends Controller
      */
     public function show(string $id)
     {
-        //
+           $item = QuizSurvey::findOrFail($id);
+           return view('quizzes_surveys.show', compact('item'));
     }
 
     /**
@@ -43,7 +54,8 @@ class QuizSurveyController extends Controller
      */
     public function edit(string $id)
     {
-        //
+           $item = QuizSurvey::findOrFail($id);
+           return view('quizzes_surveys.edit', compact('item'));
     }
 
     /**
@@ -51,7 +63,16 @@ class QuizSurveyController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+           $data = $request->validate([
+              'title' => 'required|string|max:255',
+              'type' => 'required|in:quiz,survey',
+              'description' => 'nullable|string',
+              'publish_at' => 'nullable|date',
+              'created_by' => 'nullable|integer',
+           ]);
+           $item = QuizSurvey::findOrFail($id);
+           $item->update($data);
+           return redirect()->route('quizzes-surveys.index')->with('success', 'Updated successfully');
     }
 
     /**
@@ -59,6 +80,8 @@ class QuizSurveyController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+           $item = QuizSurvey::findOrFail($id);
+           $item->delete();
+           return redirect()->route('quizzes-surveys.index')->with('success', 'Deleted successfully');
     }
 }

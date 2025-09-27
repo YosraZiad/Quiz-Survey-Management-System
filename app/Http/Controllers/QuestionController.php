@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Question;
+use App\Models\QuizSurvey;
 
 class QuestionController extends Controller
 {
@@ -11,7 +13,8 @@ class QuestionController extends Controller
      */
     public function index()
     {
-        //
+           $questions = Question::with('quizSurvey')->get();
+           return view('questions.index', compact('questions'));
     }
 
     /**
@@ -19,7 +22,8 @@ class QuestionController extends Controller
      */
     public function create()
     {
-        //
+           $quizzes = QuizSurvey::all();
+           return view('questions.create', compact('quizzes'));
     }
 
     /**
@@ -27,7 +31,14 @@ class QuestionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+           $data = $request->validate([
+              'quiz_survey_id' => 'required|exists:quizzes_surveys,id',
+              'text' => 'required|string|max:255',
+              'type' => 'required|string',
+              'options' => 'nullable|string',
+           ]);
+           Question::create($data);
+           return redirect()->route('questions.index')->with('success', 'Question created successfully');
     }
 
     /**
@@ -35,7 +46,8 @@ class QuestionController extends Controller
      */
     public function show(string $id)
     {
-        //
+           $question = Question::with('quizSurvey')->findOrFail($id);
+           return view('questions.show', compact('question'));
     }
 
     /**
@@ -43,7 +55,9 @@ class QuestionController extends Controller
      */
     public function edit(string $id)
     {
-        //
+           $question = Question::findOrFail($id);
+           $quizzes = QuizSurvey::all();
+           return view('questions.edit', compact('question', 'quizzes'));
     }
 
     /**
@@ -51,7 +65,15 @@ class QuestionController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+           $data = $request->validate([
+              'quiz_survey_id' => 'required|exists:quizzes_surveys,id',
+              'text' => 'required|string|max:255',
+              'type' => 'required|string',
+              'options' => 'nullable|string',
+           ]);
+           $question = Question::findOrFail($id);
+           $question->update($data);
+           return redirect()->route('questions.index')->with('success', 'Question updated successfully');
     }
 
     /**
@@ -59,6 +81,8 @@ class QuestionController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+           $question = Question::findOrFail($id);
+           $question->delete();
+           return redirect()->route('questions.index')->with('success', 'Question deleted successfully');
     }
 }

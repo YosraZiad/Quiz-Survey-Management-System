@@ -1,0 +1,56 @@
+body {
+    background-color: #f5f6fa;
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+}
+.sidebar-sticky h4 {
+    font-weight: bold;
+    color: #2d3436;
+}
+.nav-link {
+    color: #636e72;
+    font-size: 1.1rem;
+    transition: background 0.2s, color 0.2s;
+    border-radius: 8px;
+    padding: 10px 16px;
+}
+.nav-link.active, .nav-link:hover {
+    background: #dfe6e9;
+    color: #0984e3;
+}
+.breadcrumb {
+    background: none;
+    padding: 0;
+    margin-bottom: 0.5rem;
+}
+.breadcrumb-item a {
+    color: #636e72;
+    text-decoration: none;
+}
+.breadcrumb-item.active {
+    color: #0984e3;
+    font-weight: bold;
+}
+h2.fw-bold {
+    color: #2d3436;
+    margin-bottom: 1rem;
+}
+.card {
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger {
+    border-radius: 8px;
+    font-weight: 500;
+}
+.table {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.table th {
+    background: #dfe6e9;
+    color: #2d3436;
+}
+.table td {
+    vertical-align: middle;
+}
