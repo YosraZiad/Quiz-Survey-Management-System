@@ -14,7 +14,7 @@
                 </a>
             </li>
             <li class="nav-item mb-2">
-                <a class="nav-link d-flex align-items-center" href="#">
+                <a class="nav-link d-flex align-items-center" href="{{ route('questions.index') }}">
                     <span class="me-2">❓</span> Questions
                 </a>
             </li>
