@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Answer;
+use App\Models\Question;
 
 class AnswerController extends Controller
 {
@@ -11,7 +13,8 @@ class AnswerController extends Controller
      */
     public function index()
     {
-        //
+           $answers = Answer::with('question')->get();
+           return view('answers.index', compact('answers'));
     }
 
     /**
@@ -19,7 +22,8 @@ class AnswerController extends Controller
      */
     public function create()
     {
-        //
+           $questions = Question::all();
+           return view('answers.create', compact('questions'));
     }
 
     /**
@@ -27,7 +31,13 @@ class AnswerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+           $data = $request->validate([
+              'question_id' => 'required|exists:questions,id',
+              'user_id' => 'nullable|integer',
+              'answer_text' => 'required|string',
+           ]);
+           Answer::create($data);
+           return redirect()->route('answers.index')->with('success', 'Answer created successfully');
     }
 
     /**
@@ -35,7 +45,8 @@ class AnswerController extends Controller
      */
     public function show(string $id)
     {
-        //
+           $answer = Answer::with('question')->findOrFail($id);
+           return view('answers.show', compact('answer'));
     }
 
     /**
@@ -43,7 +54,9 @@ class AnswerController extends Controller
      */
     public function edit(string $id)
     {
-        //
+           $answer = Answer::findOrFail($id);
+           $questions = Question::all();
+           return view('answers.edit', compact('answer', 'questions'));
     }
 
     /**
@@ -51,7 +64,14 @@ class AnswerController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+           $data = $request->validate([
+              'question_id' => 'required|exists:questions,id',
+              'user_id' => 'nullable|integer',
+              'answer_text' => 'required|string',
+           ]);
+           $answer = Answer::findOrFail($id);
+           $answer->update($data);
+           return redirect()->route('answers.index')->with('success', 'Answer updated successfully');
     }
 
     /**
@@ -59,6 +79,8 @@ class AnswerController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+           $answer = Answer::findOrFail($id);
+           $answer->delete();
+           return redirect()->route('answers.index')->with('success', 'Answer deleted successfully');
     }
 }
